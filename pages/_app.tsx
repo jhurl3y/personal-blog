@@ -1,21 +1,19 @@
-import "nextra-theme-blog/style.css";
 import type { AppProps } from "next/app";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Head from "next/head";
-import { Archivo, Source_Sans_3 } from "next/font/google";
+import { Fraunces, DM_Sans } from "next/font/google";
 import "../styles/main.css";
 
-const display = Archivo({
+const display = Fraunces({
   subsets: ["latin"],
-  weight: ["700"],
+  weight: "600",
   variable: "--font-display",
   display: "swap",
 });
 
-const body = Source_Sans_3({
+const body = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "600"],
   variable: "--font-body",
   display: "swap",
 });
@@ -49,9 +47,9 @@ export default function App({ Component, pageProps }: AppProps) {
         />
         <link rel="manifest" href="/static/favicon_io/site.webmanifest" />
       </Head>
-      <main className={`${display.variable} ${body.variable}`}>
+      <div className={`${display.variable} ${body.variable} site`}>
         <Component {...pageProps} />
-      </main>
+      </div>
       <SpeedInsights />
       <Analytics />
     </>

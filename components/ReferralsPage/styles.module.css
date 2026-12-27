@@ -1,53 +1,35 @@
-.referral_grid {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.blurb {
+  color: var(--secondary);
+  margin: 14px 0 30px;
 }
 .card {
-  border-top: 2px solid var(--atlantic-route);
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 0;
-}
-.card h2 {
-  font-size: 1.2rem;
-  line-height: 1.2;
-  margin: 0.35rem 0 1rem;
-}
-.card a {
-  font-weight: 600;
-  margin-top: auto;
-}
-.issuer {
-  color: var(--atlantic-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  margin: 1rem 0 0;
-  text-transform: uppercase;
+  display: grid;
+  grid-template-columns: min(24%, 130px) 1fr;
+  gap: 2px 22px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 22px 0;
 }
 .image_container {
-  align-items: center;
-  aspect-ratio: 1.7;
-  background: var(--atlantic-chalk);
-  border: 1px solid rgba(74, 88, 93, 0.25);
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
+  grid-row: span 3;
+}
+.image_container img {
   width: 100%;
+  height: auto;
 }
-.image_container :global(img) {
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
+.issuer {
+  font-size: 13px;
+  color: var(--secondary);
 }
-.blurb {
-  color: var(--atlantic-muted);
-  margin-bottom: 2rem;
-  max-width: 62ch;
+.card h2 {
+  font:
+    600 18px/1.4 var(--font-body),
+    sans-serif;
+  letter-spacing: -0.02em;
 }
-@media (max-width: 768px) {
-  .referral_grid {
-    grid-template-columns: 1fr;
-  }
+.card a {
+  width: fit-content;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

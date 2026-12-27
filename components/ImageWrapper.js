@@ -10,7 +10,8 @@ const ImageWrapper = ({ images }) => {
   );
   const [activeIndex, setActiveIndex] = useState(null);
   const sentinelRef = useRef(null);
-  const triggerRefs = useRef([]);
+  const viewer = useRef(null);
+  const touchStart = useRef(null);
   const activeImage = activeIndex === null ? null : images[activeIndex];
   const visibleImages = images.slice(0, visibleCount);
 
@@ -28,34 +29,34 @@ const ImageWrapper = ({ images }) => {
     return () => observer.disconnect();
   }, [images.length, visibleCount]);
 
+  const isOpen = Boolean(activeImage);
   useEffect(() => {
-    if (activeIndex === null) return undefined;
-
+    if (!isOpen) return;
+    const dialog = viewer.current;
     const previousOverflow = document.body.style.overflow;
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setActiveIndex(null);
-      if (event.key === "ArrowRight") {
-        setActiveIndex((index) => Math.min(index + 1, images.length - 1));
-      }
-      if (event.key === "ArrowLeft") {
-        setActiveIndex((index) => Math.max(index - 1, 0));
-      }
-    };
-
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
+    dialog.showModal();
     return () => {
+      dialog.close();
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeIndex, images.length]);
+  }, [isOpen]);
 
-  const closeLightbox = () => {
-    const closingIndex = activeIndex;
-    setActiveIndex(null);
-    window.requestAnimationFrame(() =>
-      triggerRefs.current[closingIndex]?.focus(),
+  const move = (offset) => {
+    setActiveIndex((index) =>
+      Math.max(0, Math.min(index + offset, images.length - 1)),
     );
+  };
+
+  const swipe = (event) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > Math.max(50, Math.abs(end.clientY - start.clientY))) {
+      move(dx < 0 ? 1 : -1);
+    }
   };
 
   return (
@@ -66,9 +67,6 @@ const ImageWrapper = ({ images }) => {
             className={styles.imageButton}
             key={image.src}
             onClick={() => setActiveIndex(index)}
-            ref={(element) => {
-              triggerRefs.current[index] = element;
-            }}
             type="button"
           >
             <ImageComponent
@@ -86,16 +84,25 @@ const ImageWrapper = ({ images }) => {
         <div ref={sentinelRef} className={styles.sentinel} />
       )}
       {activeImage && (
-        <div
+        <dialog
+          ref={viewer}
           className={styles.lightbox}
-          role="dialog"
-          aria-modal="true"
+          onCancel={() => setActiveIndex(null)}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight") move(1);
+            if (event.key === "ArrowLeft") move(-1);
+          }}
+          onTouchStart={(event) => {
+            touchStart.current =
+              event.touches.length === 1 ? event.touches[0] : null;
+          }}
+          onTouchEnd={swipe}
           aria-label={activeImage.alt}
         >
           <button
             className={styles.close}
             type="button"
-            onClick={closeLightbox}
+            onClick={() => setActiveIndex(null)}
             aria-label="Close image viewer"
           >
             ×
@@ -103,7 +110,7 @@ const ImageWrapper = ({ images }) => {
           <button
             className={styles.previous}
             type="button"
-            onClick={() => setActiveIndex((index) => Math.max(index - 1, 0))}
+            onClick={() => move(-1)}
             disabled={activeIndex === 0}
             aria-label="Previous image"
           >
@@ -118,20 +125,18 @@ const ImageWrapper = ({ images }) => {
               priority
               sizes="95vw"
             />
-            <p>{activeImage.alt}</p>
+            <p aria-live="polite">{activeImage.alt}</p>
           </div>
           <button
             className={styles.next}
             type="button"
-            onClick={() =>
-              setActiveIndex((index) => Math.min(index + 1, images.length - 1))
-            }
+            onClick={() => move(1)}
             disabled={activeIndex === images.length - 1}
             aria-label="Next image"
           >
             →
           </button>
-        </div>
+        </dialog>
       )}
     </>
   );

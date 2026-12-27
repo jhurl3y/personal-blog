@@ -1,25 +1,22 @@
-import React from "react";
+import Link from "next/link";
 import ImageComponent from "../ImageComponent";
+import { URL } from "../../utils/constants";
 import styles from "./styles.module.css";
 
-const AlbumPreview = ({ name, coverImage, link, priority }) => (
-  <div className={styles.album_preview}>
-    <a href={link} className={styles.album_link}>
-      <div className={styles.image_container}>
+export default function AlbumPreview({ album }) {
+  const { slug, folder, title, cover, imageCount } = album;
+  return (
+    <Link href={`/photos/${slug}`} className={styles.album}>
+      <div className={styles.frame}>
         <ImageComponent
-          src={coverImage.src}
-          alt={coverImage.alt}
-          width={300}
-          height={200}
-          priority={priority}
-          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-          placeholder="blur"
+          src={`${URL}/${folder}/${cover || 1}.jpeg`}
+          alt=""
+          fill
+          sizes="(max-width:600px) 45vw, 230px"
         />
-        <div className={styles.dark_overlay}></div>
       </div>
-      <h3>{name}</h3>
-    </a>
-  </div>
-);
-
-export default AlbumPreview;
+      <h2>{title}</h2>
+      <p>{imageCount} photos</p>
+    </Link>
+  );
+}
