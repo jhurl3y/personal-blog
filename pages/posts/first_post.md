@@ -1,7 +1,7 @@
 ---
-title: My first Post
+title: My first post
 date: 2024-06-04
-description: First blog post with a quick intro
+description: A little about me and why I’m writing about software, work and travel.
 tag: life
 author: James Hurley
 ---

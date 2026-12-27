@@ -1,49 +1,34 @@
 import Link from "next/link";
+import { getAlbum, URL } from "../../utils/constants";
+import ImageComponent from "../ImageComponent";
+import Icon from "../Icons";
 import styles from "./styles.module.css";
 
-const JournalHome = ({ latest, album }) => (
-  <div className={styles.home}>
-    <section className={styles.hero}>
-      <p className={styles.eyebrow}>Engineering · Travel · Life</p>
-      <p className={styles.lead}>
-        Things I&apos;m building, learning, and seeing along the way.
-      </p>
-      <p className={styles.copy}>
-        Longer notes on building software, working with AI, and the places I get
-        to see along the way.
-      </p>
-      <div className={styles.actions}>
-        <Link href="/posts" className={styles.primaryAction}>
-          Read the latest
-        </Link>
-        <Link href="/photos" className={styles.secondaryAction}>
-          Browse photos
+const featured = ["yosemite", "lima", "salkantay"].map(getAlbum);
+
+export default function JournalHome() {
+  return (
+    <section className={styles.photos}>
+      <div className="section-title">
+        <h2>Photos</h2>
+        <Link href="/photos" className="text-link">
+          All albums <Icon name="arrow" size={16} />
         </Link>
       </div>
+      <div className={styles.strip}>
+        {featured.map(({ slug, folder, cover, title }) => (
+          <Link href={"/photos/" + slug} key={slug}>
+            <ImageComponent
+              src={URL + "/" + folder + "/" + cover + ".jpeg"}
+              alt=""
+              width={480}
+              height={320}
+              sizes="(max-width:800px) 29vw, 230px"
+            />
+            {title.split(",")[0]}
+          </Link>
+        ))}
+      </div>
     </section>
-    <section className={styles.destinations} aria-label="Explore the blog">
-      <article className={styles.destination}>
-        <p className={styles.cardLabel}>Writing</p>
-        <h2>{latest.title}</h2>
-        <p>{latest.description}</p>
-        <Link href={latest.href}>Read article →</Link>
-      </article>
-      <article className={styles.destination}>
-        <p className={styles.cardLabel}>Photos</p>
-        <h2>{album.title}</h2>
-        <p>
-          Snapshots from trips, everyday life, and experiences worth keeping.
-        </p>
-        <Link href={album.href}>Browse photos →</Link>
-      </article>
-      <article className={styles.destination}>
-        <p className={styles.cardLabel}>Elsewhere</p>
-        <h2>Portfolio</h2>
-        <p>Professional work, experience, and ways to get in touch.</p>
-        <a href="https://www.jameshurley.ie/">Visit portfolio ↗</a>
-      </article>
-    </section>
-  </div>
-);
-
-export default JournalHome;
+  );
+}

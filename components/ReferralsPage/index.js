@@ -27,6 +27,7 @@ const referrals = [
 
 const ReferralsPage = () => (
   <section>
+    <h1>Referrals</h1>
     <p className={styles.blurb}>
       I may receive a referral bonus if you apply through one of these links.
       Offers and eligibility are controlled by the card issuer and can change.
@@ -40,8 +41,6 @@ const ReferralsPage = () => (
               alt={referral.alt}
               width={220}
               height={130}
-              priority={false}
-              placeholder="blur"
             />
           </div>
           <p className={styles.issuer}>{referral.issuer}</p>

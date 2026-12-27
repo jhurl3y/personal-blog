@@ -1,4 +1,6 @@
 import { useRouter } from "next/router";
+import Link from "next/link";
+import Icon from "./Icons";
 import ImageWrapper from "./ImageWrapper";
 import { URL, getAlbum } from "../utils/constants";
 
@@ -11,7 +13,14 @@ const AlbumPage = () => {
   const albumData = getAlbum(album);
 
   if (!albumData) {
-    return <p>This photo album could not be found.</p>;
+    return (
+      <p>
+        Album not found.{" "}
+        <Link className="text-link" href="/photos">
+          View all albums
+        </Link>
+      </p>
+    );
   }
 
   const images = Array.from({ length: albumData.imageCount }, (_, index) => ({
@@ -23,8 +32,15 @@ const AlbumPage = () => {
 
   return (
     <div>
-      <h1>{albumData.title}</h1>
-      <ImageWrapper images={images} />
+      <Link className="text-link" href="/photos">
+        <Icon name="back" />
+        All albums
+      </Link>
+      <div className="section-title">
+        <h1>{albumData.title}</h1>
+        <p>{albumData.imageCount} photos</p>
+      </div>
+      <ImageWrapper key={album} images={images} />
     </div>
   );
 };
