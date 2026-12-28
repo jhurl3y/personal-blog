@@ -4,16 +4,66 @@
         <description><![CDATA[James Hurley]]></description>
         <link>https://blog.jameshurley.ie</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Sat, 26 Dec 2026 23:21:21 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 28 Dec 2026 21:44:08 GMT</lastBuildDate>
         <atom:link href="https://blog.jameshurley.ie/feed.xml" rel="self" type="application/rss+xml"/>
         <item>
-            <title><![CDATA[My first post]]></title>
-            <description><![CDATA[A little about me and why I’m writing about software, work and travel.]]></description>
-            <link>https://blog.jameshurley.ie/posts/first_post</link>
-            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/first_post</guid>
+            <title><![CDATA[Salar de Uyuni and the Bolivian highlands]]></title>
+            <description><![CDATA[Eight photographs from Uyuni and the high plains of Bolivia.]]></description>
+            <link>https://blog.jameshurley.ie/posts/bolivia</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/bolivia</guid>
+            <category><![CDATA[travel]]></category>
+            <category><![CDATA[photos]]></category>
+            <dc:creator><![CDATA[James Hurley]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Flying backwards to Galway]]></title>
+            <description><![CDATA[How scrolling moves the plane on my homepage.]]></description>
+            <link>https://blog.jameshurley.ie/posts/globe</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/globe</guid>
+            <category><![CDATA[tech]]></category>
+            <category><![CDATA[travel]]></category>
+            <dc:creator><![CDATA[James Hurley]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[My final-year project in Galway]]></title>
+            <description><![CDATA[Testing a wheelchair navigation idea with an Android phone and a small rover.]]></description>
+            <link>https://blog.jameshurley.ie/posts/rover</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/rover</guid>
+            <category><![CDATA[tech]]></category>
+            <dc:creator><![CDATA[James Hurley]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Over Salkantay Pass]]></title>
+            <description><![CDATA[From a glacial lake to a very foggy morning at Machu Picchu.]]></description>
+            <link>https://blog.jameshurley.ie/posts/salkantay</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/salkantay</guid>
+            <category><![CDATA[travel]]></category>
+            <category><![CDATA[photos]]></category>
+            <dc:creator><![CDATA[James Hurley]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[I built the same gym app twice]]></title>
+            <description><![CDATA[The first version still opens on Gym Plus in Ballsbridge.]]></description>
+            <link>https://blog.jameshurley.ie/posts/training</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/training</guid>
+            <category><![CDATA[tech]]></category>
             <category><![CDATA[life]]></category>
             <dc:creator><![CDATA[James Hurley]]></dc:creator>
-            <pubDate>Tue, 04 Jun 2024 00:00:00 GMT</pubDate>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Two days in Yosemite]]></title>
+            <description><![CDATA[Six photos from Yosemite Valley in August 2023.]]></description>
+            <link>https://blog.jameshurley.ie/posts/yosemite</link>
+            <guid isPermaLink="true">https://blog.jameshurley.ie/posts/yosemite</guid>
+            <category><![CDATA[travel]]></category>
+            <category><![CDATA[photos]]></category>
+            <dc:creator><![CDATA[James Hurley]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

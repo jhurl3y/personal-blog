@@ -4,12 +4,12 @@ import { URL } from "../../utils/constants";
 import styles from "./styles.module.css";
 
 export default function AlbumPreview({ album }) {
-  const { slug, folder, title, cover, imageCount } = album;
+  const { slug, folder, title, cover, imageCount, photos } = album;
   return (
     <Link href={`/photos/${slug}`} className={styles.album}>
       <div className={styles.frame}>
         <ImageComponent
-          src={`${URL}/${folder}/${cover || 1}.jpeg`}
+          src={photos?.[0] || `${URL}/${folder}/${cover || 1}.jpeg`}
           alt=""
           fill
           sizes="(max-width:600px) 45vw, 230px"

@@ -88,9 +88,10 @@ The filename becomes the URL slug. For example, `pages/posts/hello-world.md` is 
 Album images are hosted outside the repository. To register a new album:
 
 1. Upload numbered JPEGs to the configured CloudFront path, using `1.jpeg`, `2.jpeg`, and so on.
-2. Add the slug and image count to `ALBUM_IMAGES` in `utils/constants.js`.
-3. If the display name needs custom punctuation or capitalization, add it to `ALBUM_TITLES`.
-4. Add an album card to `components/AlbumsPage.js`.
+2. Add an entry to `ALBUMS` in `utils/constants.js` with a slug, title, folder and imageCount. For non-numbered photos use a photos array, descriptions and a matching count. Check allowed image hosts in next.config.mjs.
+3. Set the optional story field to the slug of the corresponding photo essay. Keep the portfolio’s travel links in sync when changing slugs.
+
+Use `pages/posts/yosemite.mdx` as a template for a photo story. Use existing public album IDs and write alt text for each shot. The cover field is the CloudFront folder and image number without the extension.
 
 The dynamic route at `pages/photos/[album].mdx` renders the album automatically.
 

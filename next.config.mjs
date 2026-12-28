@@ -12,6 +12,16 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "www.jameshurley.ie",
+        pathname: "/static/assets/images/**",
+      },
+      {
+        protocol: "https",
+        hostname: "hurley-site-images.s3-eu-west-1.amazonaws.com",
+        pathname: "/minified_new/desktop/**",
+      },
+      {
+        protocol: "https",
         hostname: "hurley-site-images.s3.eu-west-1.amazonaws.com",
         port: "",
         pathname: "/blog/**",

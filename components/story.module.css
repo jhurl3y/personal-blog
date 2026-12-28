@@ -1,0 +1,83 @@
+.frames,
+.wide,
+.route {
+  margin: 2em auto;
+}
+.wide {
+  width: min(1024px, 100vw - 32px);
+  margin-inline: calc(50% - min(512px, 50vw - 16px));
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 1.3vw, 16px);
+}
+.pair button,
+.single button {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.pair button img,
+.single button img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 3/4;
+  transition: transform 0.35s ease;
+}
+.single button img {
+  aspect-ratio: 1.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pair button:hover img,
+  .single button:hover img {
+    transform: scale(1.02);
+  }
+}
+.frames figcaption,
+.wide figcaption,
+.route figcaption {
+  font-size: 14px;
+  color: var(--secondary);
+  text-align: center;
+  margin: 10px auto 0;
+  max-width: 60ch;
+  line-height: 1.55;
+}
+.route {
+  background: var(--tint);
+  padding: 16px;
+  border-radius: 6px;
+}
+.route svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.finish {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+}
+@media (max-width: 540px) {
+  .single button img {
+    aspect-ratio: 1.2;
+  }
+  .route {
+    padding: 10px 4px;
+  }
+  .route figcaption {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+}
+.single button,
+.pair button {
+  background: var(--tint);
+}
