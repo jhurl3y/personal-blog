@@ -130,3 +130,11 @@
     cursor: default;
   }
 }
+
+.lightbox:has(.previous:disabled):has(.next:disabled) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+}
+.lightbox:has(.previous:disabled):has(.next:disabled) :is(.previous, .next) {
+  display: none;
+}

@@ -269,3 +269,45 @@ time,
     font-size: 17px;
   }
 }
+.story-link {
+  display: inline-block;
+  margin: -4px 0 26px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.prose h2 + p {
+  margin-top: 0.5em;
+}
+.lost {
+  padding: 10vh 0;
+  text-align: center;
+}
+.lost h1 {
+  margin: 28px 0 12px;
+}
+.lost svg {
+  max-width: 100%;
+}
+.lost a {
+  justify-content: center;
+}
+@media (max-width: 560px) {
+  .entry a {
+    grid-template-columns: 1fr;
+  }
+  .entry time {
+    order: -1;
+  }
+  .bar .brand {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 310px) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  .bar .brand {
+    flex-basis: 100%;
+  }
+}

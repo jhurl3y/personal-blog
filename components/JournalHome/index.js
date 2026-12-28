@@ -4,22 +4,23 @@ import ImageComponent from "../ImageComponent";
 import Icon from "../Icons";
 import styles from "./styles.module.css";
 
-const featured = ["yosemite", "lima", "salkantay"].map(getAlbum);
+const featured = ["salkantay", "bolivia", "yosemite"].map(getAlbum);
 
 export default function JournalHome() {
   return (
     <section className={styles.photos}>
       <div className="section-title">
-        <h2>Photos</h2>
+        <h2>Photo stories</h2>
         <Link href="/photos" className="text-link">
           All albums <Icon name="arrow" size={16} />
         </Link>
       </div>
       <div className={styles.strip}>
-        {featured.map(({ slug, folder, cover, title }) => (
-          <Link href={"/photos/" + slug} key={slug}>
+        {featured.map(({ slug, folder, cover = 3, title, story }) => (
+          <Link href={story ? "/posts/" + story : "/photos/" + slug} key={slug}>
             <ImageComponent
               src={URL + "/" + folder + "/" + cover + ".jpeg"}
+              loading="eager"
               alt=""
               width={480}
               height={320}

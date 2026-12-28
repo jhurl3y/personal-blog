@@ -4,7 +4,7 @@ import styles from "./ImageWrapper.module.css";
 
 const BATCH_SIZE = 24;
 
-const ImageWrapper = ({ images }) => {
+const ImageWrapper = ({ images, layout, priority = false }) => {
   const [visibleCount, setVisibleCount] = useState(
     Math.min(BATCH_SIZE, images.length),
   );
@@ -61,7 +61,7 @@ const ImageWrapper = ({ images }) => {
 
   return (
     <>
-      <div className={styles.gallery}>
+      <div className={layout || styles.gallery}>
         {visibleImages.map((image, index) => (
           <button
             className={styles.imageButton}
@@ -74,8 +74,14 @@ const ImageWrapper = ({ images }) => {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              priority={index < 2}
-              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+              priority={(!layout || priority) && index < 2}
+              sizes={
+                layout
+                  ? images.length > 1
+                    ? "(max-width: 750px) 48vw, 360px"
+                    : "(max-width: 1024px) 95vw, 1024px"
+                  : "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"
+              }
             />
           </button>
         ))}
@@ -85,6 +91,9 @@ const ImageWrapper = ({ images }) => {
       )}
       {activeImage && (
         <dialog
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setActiveIndex(null);
+          }}
           ref={viewer}
           className={styles.lightbox}
           onCancel={() => setActiveIndex(null)}

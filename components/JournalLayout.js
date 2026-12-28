@@ -6,7 +6,8 @@ import { MDXProvider } from "nextra/mdx";
 import { Pre, Code, Table, Tr, Th, Td } from "nextra/components";
 import Icon from "./Icons";
 import JournalHome from "./JournalHome";
-import { getAlbum } from "../utils/constants";
+import { metaStrings } from "../utils/strings";
+import { getAlbum, URL } from "../utils/constants";
 
 const mdxComponents = {
   h1: () => null,
@@ -85,6 +86,8 @@ function Writing({ posts, tag, home, format }) {
   const list = tag
     ? posts.filter((p) => getTags(p.frontMatter).includes(tag))
     : posts;
+  const showDates =
+    !home && new Set(list.map((p) => Date.parse(p.frontMatter.date))).size > 1;
   return (
     <section>
       <div className="section-title">
@@ -99,7 +102,7 @@ function Writing({ posts, tag, home, format }) {
         <article className="entry" key={route}>
           <Link href={route}>
             <h2>{post.title}</h2>
-            <PostDate date={post.date} format={format} />
+            {showDates && <PostDate date={post.date} format={format} />}
             {post.description && <p>{post.description}</p>}
           </Link>
         </article>
@@ -116,8 +119,15 @@ export default function JournalLayout({
 }) {
   const { pathname, query } = useRouter();
   const { frontMatter: meta, pageMap } = pageOpts;
+  const featured = ["training", "globe", "rover"];
+  const rank = (post) => {
+    const index = featured.indexOf(post.name);
+    return index < 0 ? featured.length : index;
+  };
   const posts = published(pageMap).sort(
-    (a, b) => Date.parse(b.frontMatter.date) - Date.parse(a.frontMatter.date),
+    (a, b) =>
+      Date.parse(b.frontMatter.date) - Date.parse(a.frontMatter.date) ||
+      rank(a) - rank(b),
   );
   const tag = meta.type === "tag" ? query.tag : null;
   const home = pathname === "/";
@@ -125,6 +135,12 @@ export default function JournalLayout({
   const title =
     getAlbum(query.album)?.title ||
     (tag ? "#" + tag : meta.title || pageOpts.title);
+  const pageTitle = home ? title : title + " | James Hurley";
+  const description = meta.description || metaStrings.description;
+  const url = metaStrings.url + pathname;
+  const image = meta.cover
+    ? URL + "/" + meta.cover + ".jpeg"
+    : metaStrings.url + "/static/assets/images/about_meta.png";
   return (
     <ThemeProvider
       attribute="class"
@@ -132,7 +148,23 @@ export default function JournalLayout({
       disableTransitionOnChange
     >
       <Head>
-        <title>{home ? title : title + " | James Hurley"}</title>
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <meta property="og:site_name" content={metaStrings.title} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:type" content={article ? "article" : "website"} />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={image} />
+        {!pathname.includes("[") && <meta property="og:url" content={url} />}
+        <meta
+          name="twitter:card"
+          content={meta.cover ? "summary_large_image" : "summary"}
+        />
+        <meta name="twitter:site" content={metaStrings.twitterSite} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
       </Head>
       <a className="skip" href="#content">
         Skip to content

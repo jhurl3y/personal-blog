@@ -24,8 +24,12 @@ const AlbumPage = () => {
   }
 
   const images = Array.from({ length: albumData.imageCount }, (_, index) => ({
-    src: `${URL}/${albumData.folder}/${index + 1}.jpeg`,
-    alt: `${albumData.title} photograph ${index + 1} of ${albumData.imageCount}`,
+    src:
+      albumData.photos?.[index] ||
+      `${URL}/${albumData.folder}/${index + 1}.jpeg`,
+    alt:
+      albumData.descriptions?.[index] ||
+      `${albumData.title} photograph ${index + 1} of ${albumData.imageCount}`,
     width: 1125,
     height: 888,
   }));
@@ -40,6 +44,11 @@ const AlbumPage = () => {
         <h1>{albumData.title}</h1>
         <p>{albumData.imageCount} photos</p>
       </div>
+      {albumData.story && (
+        <Link className="story-link" href={"/posts/" + albumData.story}>
+          View photo story →
+        </Link>
+      )}
       <ImageWrapper key={album} images={images} />
     </div>
   );
